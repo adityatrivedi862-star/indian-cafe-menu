@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Desi Cafe Menu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #fff4e6;
+    --card: #ffffff;
+    --text: #000000;
+    --primary: #7b2d26;
+}
+
+body.dark {
+    --bg: #121212;
+    --card: #1e1e1e;
+    --text: #ffffff;
+    --primary: #ff8c42;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.toggle {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    background: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.tabs {
+    display: flex;
+    background: var(--card);
+}
+
+.tabs button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: none;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.tabs button.active {
+    background: var(--primary);
+    color: white;
+}
+
+.menu {
+    max-width: 600px;
+    margin: 20px auto;
+    background: var(--card);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>☕ Desi Cafe</h1>
+    <p>Fresh • Indian • Authentic</p>
+    <button class="toggle" onclick="toggleDark()">🌙</button>
+</header>
+
+<div class="tabs">
+    <button class="tab active" onclick="openTab('breakfast', this)">Breakfast</button>
+    <button class="tab" onclick="openTab('fastfood', this)">Fast Food</button>
+    <button class="tab" onclick="openTab('maincourse', this)">Main Course</button>
+    <button class="tab" onclick="openTab('beverages', this)">Beverages</button>
+</div>
+
+<div class="menu">
+
+    <div id="breakfast" class="section active">
+        <h2>🍳 Breakfast</h2>
+        <div class="item"><span>Idli Sambhar</span><span>₹40</span></div>
+        <div class="item"><span>Poha</span><span>₹30</span></div>
+        <div class="item"><span>Paratha</span><span>₹35</span></div>
+    </div>
+
+    <div id="fastfood" class="section">
+        <h2>🍔 Fast Food</h2>
+        <div class="item"><span>Vada Pav</span><span>₹25</span></div>
+        <div class="item"><span>Pav Bhaji</span><span>₹60</span></div>
+        <div class="item"><span>Veg Burger</span><span>₹50</span></div>
+    </div>
+
+    <div id="maincourse" class="section">
+        <h2>🍛 Main Course</h2>
+        <div class="item"><span>Veg Thali</span><span>₹120</span></div>
+        <div class="item"><span>Paneer Butter Masala</span><span>₹140</span></div>
+        <div class="item"><span>Dal Tadka</span><span>₹90</span></div>
+    </div>
+
+    <div id="beverages" class="section">
+        <h2>🥤 Beverages</h2>
+        <div class="item"><span>Masala Chai</span><span>₹20</span></div>
+        <div class="item"><span>Cold Coffee</span><span>₹50</span></div>
+        <div class="item"><span>Fresh Lime Soda</span><span>₹40</span></div>
+    </div>
+
+</div>
+
+<script>
+function openTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+}
+
+function toggleDark() {
+    document.body.classList.toggle('dark');
+}
+</script>
+
+</body>
+</html>
